@@ -35,7 +35,7 @@ export const projects = [
     title: 'Ask Yoni',
     summary: 'An MCP server for searching the 99% Derisible archive.',
     links: [
-      { label: 'Set it up', url: 'https://yoni.fyi/mcp' },
+      { label: 'Set it up', url: 'https://askyoni.fyi/mcp' },
       { label: 'Code', url: 'https://github.com/yrechtman/ask-yoni' },
     ],
     note: 'One issue of 99% Derisible can cover several unrelated things. Ask Yoni indexes the sections of each issue so you can find the relevant passage from an AI client, even when the subject never appears in the headline.',
