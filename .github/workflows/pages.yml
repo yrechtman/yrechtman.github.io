@@ -26,10 +26,9 @@ jobs:
         with:
           node-version: 24
       - uses: actions/configure-pages@v5
-        id: pages
       - run: npm run build
         env:
-          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || steps.pages.outputs.origin }}
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

@@ -1,5 +1,5 @@
 export const site = {
-  origin: 'https://yrechtman.github.io',
+  origin: 'https://yoni.fyi',
   name: 'Yoni Rechtman',
   description: 'Yoni Rechtman is a partner at Slow Ventures and writes 99% Derisible. His projects include Only Four Jobs, Ask Yoni, and Genizah.',
   slow: 'https://slow.co/about/',
