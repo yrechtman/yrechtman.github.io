@@ -11,6 +11,8 @@ export const site = {
   ],
 };
 
+const buildDiary = { label: 'Build diary', url: 'https://99d.substack.com/p/onlyfourjobscom' };
+
 export const projects = [
   {
     slug: 'only-four-jobs',
@@ -18,10 +20,15 @@ export const projects = [
     summary: 'A two-minute startup personality test.',
     links: [
       { label: 'Play the game', url: 'https://onlyfourjobs.com/' },
-      { label: 'Build diary', url: 'https://99d.substack.com/p/onlyfourjobscom' },
+      buildDiary,
       { label: 'Code', url: 'https://github.com/yrechtman/onlyfourjobs' },
     ],
     note: 'It started as an essay about four ways people work at startups: Slop Cannons, SREs, Hot People, and Adults. The game turns those archetypes into decisions you make during a simulated launch week.',
+    marginNote: {
+      text: 'This is probably the stupidest thing I’ve ever worked on. I love it.',
+      source: buildDiary,
+      quoted: true,
+    },
   },
   {
     slug: 'ask-yoni',
@@ -32,6 +39,10 @@ export const projects = [
       { label: 'Code', url: 'https://github.com/yrechtman/ask-yoni' },
     ],
     note: 'One issue of 99% Derisible can cover several unrelated things. Ask Yoni indexes the sections of each issue so you can find the relevant passage from an AI client, even when the subject never appears in the headline.',
+    marginNote: {
+      text: 'I got tired of pasting links to my own writing.',
+      source: { label: 'Launch post', url: 'https://99d.substack.com/p/slow-takeoff-2026#%C2%A7ask-yoni' },
+    },
   },
   {
     slug: 'genizah',
@@ -39,6 +50,9 @@ export const projects = [
     summary: 'A personal CRM that works over email and Telegram.',
     links: [{ label: 'Code', url: 'https://github.com/yrechtman/genizah-crm' }],
     note: 'I can forward a deal to add it to the pipeline or ask who I know at a company. The public reference implementation uses Notion as the interface and Postgres as the system of record.',
+    marginNote: {
+      text: 'I forward a deal to add it to my pipeline. I use Telegram to ask who I know at a company.',
+    },
   },
 ];
 

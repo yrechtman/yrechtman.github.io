@@ -15,7 +15,7 @@ function link({ label, url }) {
   return `<a href="${escape(url)}">${escape(label)}</a>`;
 }
 
-function layout({ title, description, path, jsonLd, body }) {
+function layout({ title, description, path, jsonLd, body, footer = '' }) {
   const metadata = path ? `
     <link rel="canonical" href="${escape(absolute(path))}">
     <meta property="og:type" content="website">
@@ -44,13 +44,34 @@ function layout({ title, description, path, jsonLd, body }) {
 </head>
 <body>
     <main>${body}
-    </main>
+    </main>${footer}
 </body>
 </html>
 `;
 }
 
+function projectEntry(project) {
+  const note = project.marginNote;
+  const noteText = note?.quoted
+    ? `<blockquote><p>“${escape(note.text)}”</p></blockquote>`
+    : note && `<p>${escape(note.text)}</p>`;
+
+  return `<li class="project">
+            <div>
+              <h3>${link({ label: project.title, url: projectPath(project) })}</h3>
+              <p>${escape(project.summary)}</p>
+              <p class="project-action">${link(project.links[0])}</p>
+            </div>${note ? `
+            <div class="margin-note">
+              ${noteText}${note.source ? `
+              <p class="note-source">${link(note.source)}</p>` : ''}
+            </div>` : ''}
+          </li>`;
+}
+
 function homepage() {
+  const elsewhere = [{ label: '99% Derisible on Substack', url: site.newsletter }, ...site.profiles];
+
   return layout({
     title: site.name,
     description: site.description,
@@ -74,27 +95,30 @@ function homepage() {
       ],
     },
     body: `
-      <h1>${escape(site.name)}</h1>
-      <section id="about" aria-label="About">
-        <p>I’m a partner at ${link({ label: 'Slow Ventures', url: site.slow })}, where I invest in seed and pre-seed companies. I write ${link({ label: '99% Derisible', url: site.newsletter })}.</p>
-      </section>
+      <header class="intro" id="about">
+        <h1>${escape(site.name)}</h1>
+        <p>I invest at ${link({ label: 'Slow Ventures', url: site.slow })}.</p>
+      </header>
       <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
-        <ul>
-          ${projects.map((project) => `<li>${link({ label: project.title, url: projectPath(project) })}. ${escape(project.summary)} <small>${link(project.links[0])}</small></li>`).join('\n          ')}
+        <h2 id="projects-title">Things I made</h2>
+        <ul class="project-list">
+          ${projects.map(projectEntry).join('\n          ')}
         </ul>
       </section>
-      <section id="writing" aria-labelledby="writing-title">
-        <h2 id="writing-title">Writing</h2>
-        <p>${link({ label: '99% Derisible archive', url: site.newsletter + 'archive' })}</p>
-      </section>
-      <section id="decks" aria-labelledby="decks-title">
-        <h2 id="decks-title">Decks</h2>
-        <ul>
-          ${decks.map(({ title, article, deck }) => `<li>${link({ label: title, url: article })} <small>(<a href="${escape(deck)}" aria-label="${escape(title + ' deck')}">deck</a>)</small></li>`).join('\n          ')}
+      <section class="decks" id="decks" aria-labelledby="decks-title">
+        <h2 id="decks-title">Thesis decks</h2>
+        <ul class="deck-list">
+          ${decks.map(({ title, article, deck }) => `<li>${link({ label: title, url: article })} <a class="deck-link" href="${escape(deck)}" aria-label="${escape(title + ' deck')}">Deck</a></li>`).join('\n          ')}
         </ul>
-      </section>
-      <footer><p>${site.profiles.map(link).join(' · ')}</p></footer>`,
+      </section>`,
+    footer: `
+    <footer class="site-footer" id="writing">
+      <nav aria-label="Elsewhere">
+        <ul>
+          ${elsewhere.map((destination) => `<li>${link(destination)}</li>`).join('\n          ')}
+        </ul>
+      </nav>
+    </footer>`,
   });
 }
 
@@ -114,7 +138,7 @@ function projectPage(project) {
       author: { '@type': 'Person', '@id': personId, name: site.name, url: absolute('/') },
     },
     body: `
-      <p><a href="/#projects">Yoni Rechtman</a></p>
+      <p class="back-link"><a href="/#projects">Yoni Rechtman</a></p>
       <h1>${escape(project.title)}</h1>
       <p>${escape(project.summary)}</p>
       <p>${escape(project.note)}</p>
