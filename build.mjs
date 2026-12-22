@@ -53,9 +53,6 @@ function layout({ title, description, path, jsonLd, body, footer = '' }) {
 
 function projectEntry({ title, summary, marginNote: note }, { url, action, id }) {
   const anchor = id ? ` id="${escape(id)}"` : '';
-  const noteText = note?.quoted
-    ? `<blockquote><p>“${escape(note.text)}”</p></blockquote>`
-    : note && `<p>${escape(note.text)}</p>`;
 
   return `<li class="project"${anchor}>
             <div>
@@ -64,7 +61,7 @@ function projectEntry({ title, summary, marginNote: note }, { url, action, id })
               <p class="project-action">${link(action)}</p>
             </div>${note ? `
             <div class="margin-note">
-              ${noteText}${note.source ? `
+              <blockquote><p>“${escape(note.text)}”</p></blockquote>${note.source ? `
               <p class="note-source">${link(note.source)}</p>` : ''}
             </div>` : ''}
           </li>`;

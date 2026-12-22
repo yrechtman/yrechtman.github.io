@@ -27,7 +27,6 @@ export const projects = [
     marginNote: {
       text: 'This is probably the stupidest thing I’ve ever worked on. I love it.',
       source: buildDiary,
-      quoted: true,
     },
   },
   {
@@ -40,7 +39,7 @@ export const projects = [
     ],
     note: 'One issue of 99% Derisible can cover several unrelated things. Ask Yoni indexes the sections of each issue so you can find the relevant passage from an AI client, even when the subject never appears in the headline.',
     marginNote: {
-      text: 'I got tired of pasting links to my own writing.',
+      text: 'I do tons of copy and pasting links which is annoying.',
       source: { label: 'Launch post', url: 'https://99d.substack.com/p/slow-takeoff-2026#%C2%A7ask-yoni' },
     },
   },
@@ -51,7 +50,8 @@ export const projects = [
     links: [{ label: 'Code', url: 'https://github.com/yrechtman/genizah-crm' }],
     note: 'I can forward a deal to add it to the pipeline or ask who I know at a company. The public reference implementation uses Notion as the interface and Postgres as the system of record.',
     marginNote: {
-      text: 'I forward a deal to add it to my pipeline. I use Telegram to ask who I know at a company.',
+      text: 'I definitely wouldn’t want to have to support multiple users or try to commercialize what I’ve done.',
+      source: { label: 'Build note', url: 'https://99d.substack.com/p/open-models-for-open-america#%C2%A7i-made-a-new-crm' },
     },
   },
 ];
@@ -64,7 +64,6 @@ export const decks = [
     deck: 'https://docsend.com/view/ep78qivf4anzyr4w',
     marginNote: {
       text: 'The best training data businesses start out looking more like Uber than a research lab.',
-      quoted: true,
     },
   },
   {
@@ -73,7 +72,7 @@ export const decks = [
     article: 'https://99d.substack.com/p/the-economy-is-the-corpus',
     deck: 'https://docsend.com/view/g9exx62erkxq2z2g',
     marginNote: {
-      text: 'Based on 60+ conversations across the data supply chain.',
+      text: 'More people will train more models forever.',
     },
   },
   {
@@ -82,7 +81,7 @@ export const decks = [
     article: 'https://99d.substack.com/p/our-smb-thesis',
     deck: 'https://docsend.com/view/v86b4id6cddv4uvu',
     marginNote: {
-      text: 'Small businesses can get some of the benefits of scale and stay independent.',
+      text: 'The next Ray Kroc will be a youtuber.',
     },
   },
   {
@@ -92,7 +91,6 @@ export const decks = [
     deck: 'https://docsend.com/view/cc6cxd7va7nymk57',
     marginNote: {
       text: 'I think this is one of the most important ideas for scaling/deploying software over the next decade.',
-      quoted: true,
     },
   },
 ];
