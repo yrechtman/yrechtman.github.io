@@ -1,6 +1,5 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { projects, site, writing } from './content.mjs';
+import { decks, projects, site } from './content.mjs';
 
 const origin = new URL(process.env.SITE_ORIGIN || site.origin).origin;
 const output = new URL('./dist/', import.meta.url);
@@ -12,21 +11,20 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 const absolute = (path) => new URL(path, origin).href;
 const projectPath = (project) => '/projects/' + project.slug + '/';
 
-function link({ label, url }, className) {
-  const css = className ? ' class="' + escape(className) + '"' : '';
-  return `<a${css} href="${escape(url)}">${escape(label)}</a>`;
+function link({ label, url }) {
+  return `<a href="${escape(url)}">${escape(label)}</a>`;
 }
 
-function layout({ title, description, path, image, imageAlt, jsonLd, body }) {
-  const canonical = path ? `<link rel="canonical" href="${escape(absolute(path))}">` : '';
-  const sharing = path ? `
+function layout({ title, description, path, jsonLd, body }) {
+  const metadata = path ? `
+    <link rel="canonical" href="${escape(absolute(path))}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${escape(site.name)}">
     <meta property="og:title" content="${escape(title)}">
     <meta property="og:description" content="${escape(description)}">
     <meta property="og:url" content="${escape(absolute(path))}">
-    <meta property="og:image" content="${escape(absolute(image || '/assets/social.png'))}">
-    <meta property="og:image:alt" content="${escape(imageAlt || 'Yoni Rechtman, projects and writing')}">
+    <meta property="og:image" content="${escape(absolute('/assets/social.png'))}">
+    <meta property="og:image:alt" content="Yoni Rechtman">
     <meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">';
   const json = jsonLd
     ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`
@@ -39,41 +37,22 @@ function layout({ title, description, path, image, imageAlt, jsonLd, body }) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escape(title)}</title>
     <meta name="description" content="${escape(description)}">
-    <meta name="theme-color" content="#eeeafb">
-    ${canonical}${sharing}
+    ${metadata}
     <link rel="icon" href="/assets/favicon.png" type="image/png">
-    <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     ${json}
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="monogram" href="/" aria-label="Yoni Rechtman home">yr<span>.</span></a>
-        <nav aria-label="Main navigation">
-          <a href="/#projects">Projects</a>
-          <a href="/#writing">Writing</a>
-          <a href="/#about">About</a>
-        </nav>
-      </div>
-    </header>
-    <main id="main">${body}</main>
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <a href="/">Yoni Rechtman</a>
-        <nav aria-label="Find Yoni elsewhere">${site.profiles.map((profile) => link(profile)).join(' ')}</nav>
-      </div>
-    </footer>
+    <main>${body}
+    </main>
 </body>
 </html>
 `;
 }
 
 function homepage() {
-  const [featured, ...otherProjects] = projects;
   return layout({
-    title: 'Yoni Rechtman — Projects, Writing & About',
+    title: site.name,
     description: site.description,
     path: '/',
     jsonLd: {
@@ -95,77 +74,36 @@ function homepage() {
       ],
     },
     body: `
-      <section class="hero" aria-labelledby="name">
-        <div class="wrap hero-inner">
-          <h1 id="name">Yoni <em>Rechtman</em></h1>
-          <p>I’m a partner at <a href="${site.slow}">Slow Ventures</a> and I write <a href="${site.newsletter}">99% Derisible</a>. Here’s what I make on the side.</p>
-        </div>
+      <h1>${escape(site.name)}</h1>
+      <section id="about" aria-label="About">
+        <p>I’m a partner at ${link({ label: 'Slow Ventures', url: site.slow })}, where I invest in seed and pre-seed companies. I write ${link({ label: '99% Derisible', url: site.newsletter })}.</p>
       </section>
-      <section class="wrap projects" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading">
-          <h2 id="projects-title">Projects</h2>
-        </div>
-        <article class="featured">
-          <a class="featured-art" href="${projectPath(featured)}" aria-label="About Only Four Jobs">
-            <img src="${featured.image}" alt="" width="1200" height="630" fetchpriority="high">
-          </a>
-          <div class="featured-copy">
-            <p class="label">${escape(featured.kind)}</p>
-            <h3><a href="${projectPath(featured)}">${escape(featured.title)}</a></h3>
-            <p>${escape(featured.summary)}</p>
-            <div class="actions">
-              ${link(featured.links[0], 'button')}
-              ${link(featured.links[1], 'text-link')}
-            </div>
-          </div>
-        </article>
-        <ul class="project-list">
-          ${otherProjects.map((project) => `
-          <li>
-            <a class="project-row" href="${projectPath(project)}">
-              <h3>${escape(project.title)}</h3>
-              <p>${escape(project.summary)}</p>
-              <span>${escape(project.kind)}</span>
-            </a>
-          </li>`).join('')}
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <ul>
+          ${projects.map((project) => `<li>${link({ label: project.title, url: projectPath(project) })}. ${escape(project.summary)} <small>${link(project.links[0])}</small></li>`).join('\n          ')}
         </ul>
       </section>
-      <section class="writing" id="writing" aria-labelledby="writing-title">
-        <div class="wrap writing-inner">
-          <div class="writing-intro">
-            <h2 id="writing-title">99% <em>Derisible</em></h2>
-            <p>My weekly newsletter about startups, investing, and the things I’m trying to figure out.</p>
-            <a class="button" href="${site.newsletter}">Read on Substack</a>
-          </div>
-          <ul class="writing-list">
-            ${writing.map((post) => `
-            <li>
-              <a href="${escape(post.url)}">
-                <strong>${escape(post.title)}</strong>
-                <span>${escape(post.note)}</span>
-              </a>
-            </li>`).join('')}
-          </ul>
-        </div>
+      <section id="writing" aria-labelledby="writing-title">
+        <h2 id="writing-title">Writing</h2>
+        <p>${link({ label: '99% Derisible archive', url: site.newsletter + 'archive' })}</p>
       </section>
-      <section class="wrap about" id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <div>
-          <p>I invest in seed and pre-seed companies at <a href="${site.slow}">Slow Ventures</a>. Before Slow, I was at Tusk Ventures. I’ve been writing online since around 2015.</p>
-          <p>If you’re building something, <a href="${site.newsletter}about">my Substack About page</a> is a good place to see what I look for and how I work with founders.</p>
-        </div>
-      </section>`,
+      <section id="decks" aria-labelledby="decks-title">
+        <h2 id="decks-title">Decks</h2>
+        <ul>
+          ${decks.map(({ title, article, deck }) => `<li>${link({ label: title, url: article })} <small>(<a href="${escape(deck)}" aria-label="${escape(title + ' deck')}">deck</a>)</small></li>`).join('\n          ')}
+        </ul>
+      </section>
+      <footer><p>${site.profiles.map(link).join(' · ')}</p></footer>`,
   });
 }
 
 function projectPage(project) {
   const path = projectPath(project);
   return layout({
-    title: project.title + ' — Yoni Rechtman',
+    title: project.title + ' | ' + site.name,
     description: project.summary,
     path,
-    image: project.image,
-    imageAlt: project.imageAlt,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -176,36 +114,21 @@ function projectPage(project) {
       author: { '@type': 'Person', '@id': personId, name: site.name, url: absolute('/') },
     },
     body: `
-      <article class="detail">
-        <div class="detail-hero">
-          <div class="wrap detail-inner">
-            <a class="text-link detail-back" href="/#projects">All projects</a>
-            <p class="label">${escape(project.kind)}</p>
-            <h1>${escape(project.title)}</h1>
-            <p class="detail-summary">${escape(project.summary)}</p>
-            <div class="actions">${project.links.map((item, i) => link(item, i === 0 ? 'button' : 'text-link')).join(' ')}</div>
-          </div>
-        </div>
-        <div class="wrap detail-content">
-          ${project.image ? `<img src="${escape(project.image)}" alt="${escape(project.imageAlt)}" width="1200" height="630">` : ''}
-          <div class="prose">${project.notes.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}</div>
-        </div>
-      </article>`,
+      <p><a href="/#projects">Yoni Rechtman</a></p>
+      <h1>${escape(project.title)}</h1>
+      <p>${escape(project.summary)}</p>
+      <p>${escape(project.note)}</p>
+      <p>${project.links.map(link).join(' · ')}</p>`,
   });
 }
 
-const notFound = layout({
-  title: 'Page not found — Yoni Rechtman',
-  description: 'This page could not be found.',
-  body: `<div class="wrap detail-inner missing">
-    <h1>Page not found</h1>
-    <p><a class="button" href="/">Back to the homepage</a></p>
-  </div>`,
-});
-
 const files = {
   'index.html': homepage(),
-  '404.html': notFound,
+  '404.html': layout({
+    title: 'Page not found | ' + site.name,
+    description: 'This page could not be found.',
+    body: '<h1>Page not found</h1><p><a href="/">Yoni Rechtman</a></p>',
+  }),
   'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${absolute('/sitemap.xml')}\n`,
   'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -214,7 +137,7 @@ ${['/', ...projects.map(projectPath)].map((path) => `  <url><loc>${escape(absolu
 `,
 };
 
-for (const project of projects) files[join(projectPath(project).slice(1), 'index.html')] = projectPage(project);
+for (const project of projects) files[projectPath(project).slice(1) + 'index.html'] = projectPage(project);
 
 await rm(output, { recursive: true, force: true });
 await cp(new URL('./public/', import.meta.url), output, { recursive: true });
