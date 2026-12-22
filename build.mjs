@@ -70,7 +70,7 @@ function projectEntry(project) {
 }
 
 function homepage() {
-  const elsewhere = [{ label: '99% Derisible on Substack', url: site.newsletter }, ...site.profiles];
+  const elsewhere = [{ label: '99% Derisible', url: site.newsletter }, ...site.profiles];
 
   return layout({
     title: site.name,
@@ -97,7 +97,7 @@ function homepage() {
     body: `
       <header class="intro" id="about">
         <h1>${escape(site.name)}</h1>
-        <p>I invest at ${link({ label: 'Slow Ventures', url: site.slow })}.</p>
+        <p>I’m a partner at ${link({ label: 'Slow Ventures', url: site.slow })}.</p>
       </header>
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Things I made</h2>
