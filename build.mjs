@@ -61,7 +61,7 @@ function projectEntry({ title, summary, marginNote: note }, { url, action, id })
               <p class="project-action">${link(action)}</p>
             </div>${note ? `
             <div class="margin-note">
-              <blockquote><p>“${escape(note.text)}”</p></blockquote>${note.source ? `
+              <p>${escape(note.text)}</p>${note.source ? `
               <p class="note-source">${link(note.source)}</p>` : ''}
             </div>` : ''}
           </li>`;
