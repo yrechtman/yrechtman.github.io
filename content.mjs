@@ -59,22 +59,40 @@ export const projects = [
 export const decks = [
   {
     title: 'There is no internet for robots',
+    summary: 'Why robots need training data collected in the real world.',
     article: 'https://99d.substack.com/p/building-the-robot-corpus',
     deck: 'https://docsend.com/view/ep78qivf4anzyr4w',
+    marginNote: {
+      text: 'The best training data businesses start out looking more like Uber than a research lab.',
+      quoted: true,
+    },
   },
   {
     title: 'Data to deployment',
+    summary: 'An outlook on the market for AI training data.',
     article: 'https://99d.substack.com/p/the-economy-is-the-corpus',
     deck: 'https://docsend.com/view/g9exx62erkxq2z2g',
+    marginNote: {
+      text: 'Based on 60+ conversations across the data supply chain.',
+    },
   },
   {
     title: 'Our SMB Thesis',
+    summary: 'Why we back startups that help people start and run small businesses.',
     article: 'https://99d.substack.com/p/our-smb-thesis',
     deck: 'https://docsend.com/view/v86b4id6cddv4uvu',
+    marginNote: {
+      text: 'Small businesses can get some of the benefits of scale and stay independent.',
+    },
   },
   {
     title: 'Our Buyout Thesis',
+    summary: 'How we underwrite buyouts from a venture fund.',
     article: 'https://99d.substack.com/p/our-buyout-thesis',
     deck: 'https://docsend.com/view/cc6cxd7va7nymk57',
+    marginNote: {
+      text: 'I think this is one of the most important ideas for scaling/deploying software over the next decade.',
+      quoted: true,
+    },
   },
 ];

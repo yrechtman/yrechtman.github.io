@@ -62,7 +62,7 @@ a:focus-visible {
   margin-bottom: clamp(1.5rem, 4vw, 2rem);
 }
 
-.project-list, .deck-list, .site-footer ul {
+.project-list, .site-footer ul {
   list-style: none;
   padding: 0;
 }
@@ -98,28 +98,6 @@ a:focus-visible {
   font: .8125rem/1.4 "Helvetica Neue", system-ui, sans-serif;
 }
 
-.decks {
-  margin-top: 1.75rem;
-}
-
-.deck-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .25rem 2rem;
-  font-size: .875rem;
-}
-
-.deck-list li {
-  display: flex;
-  align-items: baseline;
-  gap: .65rem;
-}
-
-.deck-link {
-  color: var(--muted);
-  font-size: .8125rem;
-}
-
 .site-footer {
   margin-top: 1.75rem;
   font-size: .875rem;
@@ -137,11 +115,8 @@ a:focus-visible {
 }
 
 @media (max-width: 36rem) {
-  .project, .deck-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .project {
+    grid-template-columns: minmax(0, 1fr);
     gap: .375rem;
   }
 

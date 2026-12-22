@@ -11,8 +11,9 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 const absolute = (path) => new URL(path, origin).href;
 const projectPath = (project) => '/projects/' + project.slug + '/';
 
-function link({ label, url }) {
-  return `<a href="${escape(url)}">${escape(label)}</a>`;
+function link({ label, url, ariaLabel }) {
+  const accessibleLabel = ariaLabel ? ` aria-label="${escape(ariaLabel)}"` : '';
+  return `<a href="${escape(url)}"${accessibleLabel}>${escape(label)}</a>`;
 }
 
 function layout({ title, description, path, jsonLd, body, footer = '' }) {
@@ -50,17 +51,17 @@ function layout({ title, description, path, jsonLd, body, footer = '' }) {
 `;
 }
 
-function projectEntry(project) {
-  const note = project.marginNote;
+function projectEntry({ title, summary, marginNote: note }, { url, action, id }) {
+  const anchor = id ? ` id="${escape(id)}"` : '';
   const noteText = note?.quoted
     ? `<blockquote><p>“${escape(note.text)}”</p></blockquote>`
     : note && `<p>${escape(note.text)}</p>`;
 
-  return `<li class="project">
+  return `<li class="project"${anchor}>
             <div>
-              <h3>${link({ label: project.title, url: projectPath(project) })}</h3>
-              <p>${escape(project.summary)}</p>
-              <p class="project-action">${link(project.links[0])}</p>
+              <h3>${link({ label: title, url })}</h3>
+              <p>${escape(summary)}</p>
+              <p class="project-action">${link(action)}</p>
             </div>${note ? `
             <div class="margin-note">
               ${noteText}${note.source ? `
@@ -71,6 +72,17 @@ function projectEntry(project) {
 
 function homepage() {
   const elsewhere = [{ label: '99% Derisible', url: site.newsletter }, ...site.profiles];
+  const entries = [
+    ...projects.map((project) => projectEntry(project, {
+      url: projectPath(project),
+      action: project.links[0],
+    })),
+    ...decks.map((deck, index) => projectEntry(deck, {
+      url: deck.article,
+      action: { label: 'Read the deck', url: deck.deck, ariaLabel: 'Read the deck for ' + deck.title },
+      id: index === 0 ? 'decks' : undefined,
+    })),
+  ];
 
   return layout({
     title: site.name,
@@ -102,13 +114,7 @@ function homepage() {
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Things I made</h2>
         <ul class="project-list">
-          ${projects.map(projectEntry).join('\n          ')}
-        </ul>
-      </section>
-      <section class="decks" id="decks" aria-labelledby="decks-title">
-        <h2 id="decks-title">Thesis decks</h2>
-        <ul class="deck-list">
-          ${decks.map(({ title, article, deck }) => `<li>${link({ label: title, url: article })} <a class="deck-link" href="${escape(deck)}" aria-label="${escape(title + ' deck')}">Deck</a></li>`).join('\n          ')}
+          ${entries.join('\n          ')}
         </ul>
       </section>`,
     footer: `
